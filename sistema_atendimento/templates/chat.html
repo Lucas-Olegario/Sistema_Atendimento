@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Suporte Automático</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container" id="chat-card">
+        <div class="chat-header">
+            <h3>Olá, {{ username }}!</h3>
+            <a href="{{ url_for('logout') }}"><button class="btn-logout">Sair</button></a>
+        </div>
+
+        {% with messages = get_flashed_messages(category_filter=["chat_erro"]) %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert erro" style="margin-top: 10px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <div class="chat-messages" id="chat-box">
+            {% for msg in mensagens %}
+                <div class="balao {{ msg.remetente }}">
+                    {{ msg.conteudo }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <form class="chat-input-area" method="POST" action="/enviar">
+            <input type="text" name="mensagem" placeholder="Digite sua mensagem..." autocomplete="off" autofocus required>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+
+    <script>
+        
+        const chatBox = document.getElementById('chat-box');
+        chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body>
+</html>
